@@ -1,0 +1,23 @@
+# Dependencies
+/node_modules
+
+# Next.js build output
+/.next/
+/out/
+
+# Local runtime DB (auto-generated)
+/data/quantzz-db.json
+
+# Env files
+.env
+.env*.local
+
+# Vercel
+.vercel
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+next-env.d.ts

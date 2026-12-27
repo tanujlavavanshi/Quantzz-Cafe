@@ -117,7 +117,7 @@ export default function MenuPage() {
       <div ref={gridRef} className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((item) => (
           <SpotlightCard key={item.id} className="menu-card flex flex-col overflow-hidden" spotlightColor="rgba(124, 107, 255, 0.16)">
-            <div className="relative h-48 overflow-hidden">
+            <button type="button" onClick={() => setSelectedItem(item)} className="relative block w-full h-48 overflow-hidden text-left cursor-pointer" aria-label={`View details for ${item.name}`}>
               <img src={item.image} alt={item.name} className="h-full w-full object-cover transition-transform duration-500 hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-surface via-black/20 to-transparent" />
               {item.soldOut && (
@@ -144,10 +144,10 @@ export default function MenuPage() {
                   </span>
                 )}
               </div>
-            </div>
+            </button>
             <div className="flex flex-1 flex-col p-5">
               <div className="flex items-start justify-between gap-2">
-                <h3 className="font-display text-lg font-semibold text-crema">{item.name}</h3>
+                <button type="button" onClick={() => setSelectedItem(item)} className="cursor-pointer text-left font-display text-xl text-crema hover:text-[#f5d08a] transition-colors">{item.name}</button>
                 <span className="font-mono text-sm font-bold text-amber tabular-nums shrink-0">{formatCurrency(item.price)}</span>
               </div>
               {item.telemetry && <div className="mt-1 font-mono text-[11px] text-violet/90">{item.telemetry}</div>}
